@@ -112,16 +112,28 @@ if(text&&coord&&dots&&card){
     ctx.clearRect(0,0,W,H);
     const px=parseFloat(cover.style.getPropertyValue('--px'))||0,py=parseFloat(cover.style.getPropertyValue('--py'))||0;
     for(const s of stars){
-      const k=1+warp*1.6,x=W/2+s.x*W*.55*k-px*s.z*18,y=H/2+s.y*H*.55*k-py*s.z*14;
+      const x=W/2+s.x*W*.55-px*s.z*18,y=H/2+s.y*H*.55-py*s.z*14+warp*H*.5*s.z;
       const a=(calm?.8:.45+.55*Math.sin(t*.002*s.z*2+s.w))*s.z;
       const L=warp*90*s.z,m=Math.hypot(s.x,s.y)||1,col='rgba('+s.c+','+Math.min(1,a*1.5).toFixed(2)+')';
       if(L<1.5){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,.5+s.z*1.1,0,6.283);ctx.fill()}
-      else{ctx.strokeStyle=col;ctx.lineWidth=s.z*1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-s.x/m*L,y-s.y/m*L);ctx.stroke()}
+      else{ctx.strokeStyle=col;ctx.lineWidth=s.z*1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+L*1.25);ctx.stroke()}
       if(!calm)s.x+=.00004*s.z;if(s.x>1.1)s.x=-1.1;
     }
   };
   if(calm){draw();return}
   let live=true;
   new IntersectionObserver(e=>{live=e[0].isIntersecting}).observe(cover);
-  (function loop(n){t=n;if(live&&!document.hidden){warp=Math.pow(1-Math.min(1,n/3000),3);draw()}requestAnimationFrame(loop)})(0);
+  const T0=performance.now(),meteors=[];let nextM=5200;
+  const curve=e=>{const k=e/3800;return k<.13?k/.13:Math.pow(Math.max(0,1-(k-.13)/.87),2.4)};
+  (function loop(n){
+    const e=window.__introTime??(n-T0);t=n;
+    if(live&&!document.hidden){
+      warp=curve(e);draw();
+      if(e>nextM){nextM=e+4500+Math.random()*5000;const a=Math.random()*.5+.15;meteors.push({x:Math.random()*W*.9,y:Math.random()*H*.35,vx:9+Math.random()*5,vy:4+Math.random()*3,l:1})}
+      for(let i=meteors.length-1;i>=0;i--){const m=meteors[i];m.x+=m.vx;m.y+=m.vy;m.l-=.02;
+        if(m.l<=0){meteors.splice(i,1);continue}
+        const g=ctx.createLinearGradient(m.x,m.y,m.x-m.vx*9,m.y-m.vy*9);g.addColorStop(0,'rgba(255,255,255,'+m.l+')');g.addColorStop(1,'rgba(143,211,240,0)');
+        ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-m.vx*9,m.y-m.vy*9);ctx.stroke()}
+    }
+    requestAnimationFrame(loop)})(performance.now());
 })();

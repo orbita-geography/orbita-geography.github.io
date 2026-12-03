@@ -51,7 +51,7 @@ function compile(gl,type,source) {
   return shader;
 }
 function makeWebGL(canvas,images) {
-  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
   if(!gl) return null;
   const program=gl.createProgram();
   gl.attachShader(program,compile(gl,gl.VERTEX_SHADER,vertexSource));
@@ -67,15 +67,16 @@ function makeWebGL(canvas,images) {
   if(images.some(img=>img.naturalWidth>limit||img.naturalHeight>limit)) throw Error('Rozmiar tekstury');
   ['earthMap','idMap','lineMap'].forEach((name,index)=>{
     const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+index);gl.bindTexture(gl.TEXTURE_2D,tex);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,index===1?gl.NEAREST:gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,index===1?gl.NEAREST:(index===0?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,index===1?gl.NEAREST:gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,images[index]);
+    if(index===0){gl.generateMipmap(gl.TEXTURE_2D);const ax=gl.getExtension('EXT_texture_filter_anisotropic');if(ax)gl.texParameterf(gl.TEXTURE_2D,ax.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(ax.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}
     gl.uniform1i(gl.getUniformLocation(program,name),index);
   });
   const u={};for(const key of ['lon0','sinLat','cosLat','zoom','selected'])u[key]=gl.getUniformLocation(program,key);
   return (view,size)=>{
-    const n=Math.max(2,Math.round(size*Math.min(window.devicePixelRatio||1,2)));
+    const n=Math.max(2,Math.round(size*Math.min(window.devicePixelRatio||1,2.5)));
     if(canvas.width!==n||canvas.height!==n){canvas.width=n;canvas.height=n}
     gl.viewport(0,0,n,n);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(u.lon0,view.lon);gl.uniform1f(u.sinLat,Math.sin(view.lat));gl.uniform1f(u.cosLat,Math.cos(view.lat));

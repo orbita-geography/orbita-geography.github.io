@@ -47,8 +47,16 @@ function displayCountry(country,pinned,error) {
   const related=(relatedByCountry[country.iso]||[]).map(id=>learning.index.get(id)).filter(Boolean);
   const relatedLinks=related.map(item=>'<button class="country-lesson" data-country-item="'+esc(item.id)+'">'+icon('book')+esc(item.title.pl)+'</button>');
   info.innerHTML=short+details+(relatedLinks.length?'<div class="country-lessons"><span>Powiązane materiały</span>'+relatedLinks.join('')+'</div>':'');
+  const fmt=(v,d)=>v.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const coord=fmt(Math.abs(country.lat),1)+'° '+(country.lat>=0?'N':'S')+' · '+fmt(Math.abs(country.lon),1)+'° '+(country.lon>=0?'E':'W');
+  const ratio=country.area/312696;
+  const rtxt=ratio>=1?'≈ '+fmt(ratio,ratio>=10?0:1)+' × Polska':(ratio>=.01?'≈ '+fmt(ratio*100,0)+'% Polski':'poniżej 1% Polski');
+  const peekHtml='<div class="peek-top"><span class="peek-kicker">'+esc(country.region.pl)+'</span><span class="peek-coord">'+coord+'</span></div><h3 tabindex="-1">'+esc(country.name.pl)+'</h3><p>'+esc(country.description.pl)+'</p>'
+    +'<dl class="peek-metrics"><div><dt>'+type+'</dt><dd>'+esc(capital)+'</dd></div><div><dt>Powierzchnia</dt><dd>'+number.format(country.area)+' km²</dd></div></dl>'
+    +'<div class="peek-size"><div class="peek-bar"><i style="width:'+Math.min(100,ratio*50).toFixed(1)+'%"></i><b></b></div><span>'+rtxt+'</span></div>';
   if(!exp.open){
-    peek.hidden=false;peek.innerHTML=short+(pinned&&related[0]?'<button class="country-lesson peek-lesson" data-country-item="'+esc(related[0].id)+'">'+icon('book')+esc(related[0].title.pl)+'</button>':'')+(pinned?'<button class="close-peek" id="clearPeek" aria-label="Zamknij opis">'+icon('x')+'</button>':'');
+    peek.hidden=false;peek.innerHTML=peekHtml+(pinned&&related[0]?'<button class="country-lesson peek-lesson" data-country-item="'+esc(related[0].id)+'">'+icon('book')+esc(related[0].title.pl)+'</button>':'')+(pinned?'<button class="close-peek" id="clearPeek" aria-label="Zamknij opis">'+icon('x')+'</button>':'');
+    peek.classList.remove('in');void peek.offsetWidth;peek.classList.add('in');
   }else peek.hidden=true;
 }
 const globe=new Globe(countryData,displayCountry);
