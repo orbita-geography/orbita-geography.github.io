@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="atlas.css">
   <script type="module" src="js/app.js"></script>
   <script type="module" src="js/start.js"></script>
+  <script type="module" src="js/miasta.js"></script>
 </head>
 <body>
   <a class="skip" href="#regiony">Przejdź do regionów</a>
@@ -38,7 +39,9 @@
   <main>
     <section class="hero" id="globus" aria-labelledby="mainTitle">
       <div class="cover">
+        <span class="nebula" aria-hidden="true"></span>
         <canvas class="stars" aria-hidden="true"></canvas>
+        <span class="sun" aria-hidden="true"></span><span class="flash" aria-hidden="true"></span>
         <div class="graticule" aria-hidden="true"></div>
         <div class="ruler ruler-x" aria-hidden="true"></div><div class="ruler ruler-y" aria-hidden="true"></div>
         <div class="xhair" aria-hidden="true"><i class="xh-v"></i><i class="xh-h"></i><span class="xh-tag"></span></div>
@@ -57,12 +60,14 @@
               <div class="planet-system">
                 <div class="orb-object" id="planet">
                   <div class="compass-ring" aria-hidden="true"></div>
+                  <span class="orb-pulse" aria-hidden="true"></span><span class="orb-trail" aria-hidden="true"></span>
                   <span class="north-marker" aria-hidden="true">N</span>
                   <div class="planet-backdrop" aria-hidden="true"></div>
                   <div class="planet-disc" id="planetDisc" tabindex="0" role="group" aria-label="Interaktywny globus. Obracaj go strzałkami. Klawisze plus i minus zmieniają powiększenie. Naciśnij Enter, aby wybrać kraj na środku globusa.">
                     <img class="planet-poster" src="assets/globe/ziemia.webp" alt="" fetchpriority="high" width="900" height="900">
                     <canvas id="earth" aria-hidden="true"></canvas>
                     <canvas id="microPoints" aria-hidden="true"></canvas>
+                    <span class="orb-shade" aria-hidden="true"></span>
                   </div>
                   <div class="geo-pin" id="geoPin" style="left:70.9%;top:56.2%">
                     <span class="pin-point" aria-hidden="true"></span><span class="pin-line" aria-hidden="true"></span>
@@ -135,6 +140,16 @@
         </div>
       </div>
     </section>
+    <section class="city-section" id="miasta" aria-labelledby="cityTitle">
+      <div class="wrap">
+        <div class="city-head">
+          <div><div class="eyebrow section-label"><span class="small-line"></span>Miasta świata</div><h2 id="cityTitle">Zajrzyj do <em>miast.</em></h2>
+          <p class="city-lead">Kliknij miasto, aby zobaczyć jego zdjęcie, a potem odszukaj je na globusie.</p></div>
+          <img class="orbit-gif" src="assets/ziemia-orbita.webp" alt="" width="220" height="220" loading="lazy" decoding="async">
+        </div>
+        <div class="city-grid" id="cityGrid"></div>
+      </div>
+    </section>
     <section class="learning-section" id="biblioteka" aria-labelledby="learnTitle">
       <div class="wrap library-layout">
         <div class="library-rail">
@@ -165,6 +180,12 @@
       <div><dt>Pomysły i pomoc przy projektowaniu</dt><dd>Artem Skopintcev</dd></div>
     </dl>
   </footer>
+  <dialog class="city-dialog" id="cityDialog" aria-labelledby="cityName">
+      <figure class="city-fig"><img id="cityPhoto" alt=""><figcaption id="cityCredit"></figcaption></figure>
+      <div class="city-info"><button type="button" class="city-close" id="cityClose" aria-label="Zamknij zdjęcie">✕</button>
+        <span class="city-country" id="cityCountry"></span><h3 id="cityName"></h3><span class="city-coord" id="cityCoord"></span>
+        <p id="cityText"></p><button type="button" class="city-fly" id="cityFly">Pokaż na globusie ↗</button></div>
+    </dialog>
   <dialog class="explorer-dialog" id="explorerDialog" aria-labelledby="explorerTitle">
     <div class="explorer">
       <div class="explorer-top"><span class="brand"><span class="brand-mark"><img src="assets/orbita.svg" width="28" height="28" alt=""></span><span>Orbita</span></span><button class="dark-close" data-close="explorerDialog" aria-label="Zamknij globus"><i data-icon="x"></i></button></div>
