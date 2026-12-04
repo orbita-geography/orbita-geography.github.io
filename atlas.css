@@ -809,3 +809,24 @@ main>:not(.hero) {position:relative;z-index:2;background:var(--paper)}
 @media (prefers-reduced-motion:reduce) {.city-card,.city-ph img,.city-dialog[open] {transition:none;animation:none}}
 .orbit-gif {-webkit-mask:radial-gradient(circle,#000 50%,transparent 69%);mask:radial-gradient(circle,#000 50%,transparent 69%);filter:none}
 .city-head h2 {margin-top:14px}
+
+/* ===== Miasta: 6 kart, nawigacja, awaryjny wygląd ===== */
+.city-grid {grid-template-columns:repeat(3,1fr);gap:16px}
+.city-card {aspect-ratio:4/4.4}
+.city-card::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#0d1a4a 30%,#1b2f78 50%,#0d1a4a 70%) 0 0/220% 100%;animation:shim 1.6s linear infinite}
+.city-card.ok::before {animation:none}
+.city-card.err .city-ph {display:none}
+.city-card.err::after {content:"Zdjęcie chwilowo niedostępne";position:absolute;left:18px;top:16px;font-size:.72rem;color:#8fa2c6}
+@keyframes shim {to {background-position:-220% 0}}
+.city-fig {aspect-ratio:16/10;min-height:0}
+.city-fig img {position:absolute;inset:0;height:100%;max-height:none}
+.city-fig.loading::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0d1a4a 30%,#1b2f78 50%,#0d1a4a 70%) 0 0/220% 100%;animation:shim 1.4s linear infinite}
+.city-fig.err::after {content:"Nie udało się wczytać zdjęcia. Sprawdź połączenie z internetem.";position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#c9d4ec;background:#0b1438}
+.city-actions {display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:4px}
+.city-step {display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:#8fa2c6;font-variant-numeric:tabular-nums}
+.city-step button {width:42px;height:42px;border-radius:50%;border:1px solid #8fd3f044;color:#eef1f8;font-size:1.3rem;line-height:1;transition:background .2s}
+.city-step button:hover {background:#ffffff18}
+.main-nav a {white-space:nowrap}
+@media (max-width:1050px) {.city-grid {grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px) {.city-card {aspect-ratio:3/4}.city-fig {aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce) {.city-card::before,.city-fig.loading::after {animation:none}}

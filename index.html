@@ -26,7 +26,7 @@
     <div class="wrap bar-inner">
       <a class="brand" href="#globus" aria-label="Orbita — strona główna"><span class="brand-mark"><img src="assets/orbita.svg" alt="" width="34" height="34"></span><span>Orbita</span></a>
       <nav class="main-nav" aria-label="Nawigacja główna">
-        <a href="#globus" class="is-current" aria-current="location">Globus</a><a href="#regiony">Regiony</a><a href="#biblioteka">Materiały</a><a href="#testy">Testy</a>
+        <a href="#globus" class="is-current" aria-current="location">Globus</a><a href="#regiony">Regiony</a><a href="#miasta">Miasta</a><a href="#biblioteka">Materiały</a><a href="#testy">Testy</a>
       </nav>
       <div class="header-actions">
         <button class="header-search" id="openSearch" type="button" aria-label="Szukaj kraju"><i data-icon="search"></i><span>Szukaj kraju</span><kbd>/</kbd></button>
@@ -34,7 +34,7 @@
         <button class="menu-button icon-button" id="menuToggle" aria-label="Otwórz menu" aria-controls="mobileLinks" aria-expanded="false"><i data-icon="menu"></i></button>
       </div>
     </div>
-    <nav id="mobileLinks" class="mobile-links" aria-label="Menu mobilne" hidden><a href="#globus">Globus</a><a href="#regiony">Regiony</a><a href="#biblioteka">Materiały</a><a href="#testy">Testy</a></nav>
+    <nav id="mobileLinks" class="mobile-links" aria-label="Menu mobilne" hidden><a href="#globus">Globus</a><a href="#regiony">Regiony</a><a href="#miasta">Miasta</a><a href="#biblioteka">Materiały</a><a href="#testy">Testy</a></nav>
   </header>
   <main>
     <section class="hero" id="globus" aria-labelledby="mainTitle">
@@ -184,7 +184,7 @@
       <figure class="city-fig"><img id="cityPhoto" alt=""><figcaption id="cityCredit"></figcaption></figure>
       <div class="city-info"><button type="button" class="city-close" id="cityClose" aria-label="Zamknij zdjęcie">✕</button>
         <span class="city-country" id="cityCountry"></span><h3 id="cityName"></h3><span class="city-coord" id="cityCoord"></span>
-        <p id="cityText"></p><button type="button" class="city-fly" id="cityFly">Pokaż na globusie ↗</button></div>
+        <p id="cityText"></p><div class="city-actions"><button type="button" class="city-fly" id="cityFly">Pokaż na globusie ↗</button><span class="city-step"><button type="button" id="cityPrev" aria-label="Poprzednie miasto">‹</button><span id="cityNum"></span><button type="button" id="cityNext" aria-label="Następne miasto">›</button></span></div></div>
     </dialog>
   <dialog class="explorer-dialog" id="explorerDialog" aria-labelledby="explorerTitle">
     <div class="explorer">
