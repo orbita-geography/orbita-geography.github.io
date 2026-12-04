@@ -206,6 +206,7 @@ let navFrame=0;
 function currentSection(){
   const limit=Math.min(innerHeight*.43,280);
   if(byId('biblioteka').getBoundingClientRect().top<=limit)return learning.kind==='quiz'?'#testy':'#biblioteka';
+  if(byId('miasta')&&byId('miasta').getBoundingClientRect().top<=limit)return '#miasta';
   return byId('regiony').getBoundingClientRect().top<=limit?'#regiony':'#globus';
 }
 document.querySelector('.type-tabs').addEventListener('click',()=>navActive(currentSection()));
